@@ -1,0 +1,57 @@
+[project]
+name = "binja2c"
+version = "0.1.0"
+description = "A binary-to-pseudo-C code extractor."
+readme = "README.md"
+authors = [
+    { name = "Stephan Lipp", email = "sphlpp91@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+binja2c = "binja2c:main"
+
+[build-system]
+requires = ["uv_build>=0.9.14,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "pre-commit>=4.5.1",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.15.7",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    # pyflakes
+    "F",
+    # pycodestyle
+    "E",
+    "W",
+    # isort
+    "I",
+    # pep8-naming
+    "N",
+    # pyupgrade
+    "UP",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+strict = true
+ignore_missing_imports = true
+disable_error_code = ["no-untyped-call"]
+
+# [tool.pytest.ini_options]
+# addopts = ["--cov=binja2c"]
+# testpaths = ["tests"]
